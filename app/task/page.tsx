@@ -38,6 +38,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/components/hooks/use-toast";
 import Image from "next/image";
 import { useDropzone } from "react-dropzone";
+import { SubtaskList } from "@/components/SubtaskList";
 
 function TaskForm() {
   const params = useSearchParams();
@@ -256,6 +257,7 @@ function TaskForm() {
             </PopoverContent>
           </Popover>
         </div>
+        <SubtaskList taskId={task.task_id} />
         <div className="grid w-full items-center gap-1.5">
           <Label>Attach Image</Label>
           <div className="space-y-2">

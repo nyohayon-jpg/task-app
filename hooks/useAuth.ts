@@ -108,6 +108,22 @@ export function useAuth(): UseAuthReturn {
     }
   };
 
+  // Same as Google, with GitHub as the OAuth provider. If the GitHub account uses the
+  // same (verified) email as an existing user, Supabase links it to that user.
+  const handleGithubLogin = async () => {
+    try {
+      await supabase.auth.signInWithOAuth({
+        provider: "github",
+        options: {
+          redirectTo: `${window.location.origin}/dashboard`,
+        },
+      });
+    } catch (error: any) {
+      setError(error.message);
+      console.error("Error with GitHub login:", error);
+    }
+  };
+
   const handleSignup = async () => {
     clearError();
     try {
@@ -169,6 +185,7 @@ export function useAuth(): UseAuthReturn {
     signOut,
     handleLogin,
     handleGoogleLogin,
+    handleGithubLogin,
     handleSignup,
     setEmail,
     setPassword,

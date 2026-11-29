@@ -89,6 +89,54 @@ export type Database = {
           },
         ]
       }
+      subtasks: {
+        Row: {
+          created_at: string | null
+          done: boolean
+          position: number
+          source: string
+          subtask_id: string
+          task_id: string
+          title: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          done?: boolean
+          position?: number
+          source?: string
+          subtask_id?: string
+          task_id: string
+          title: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string | null
+          done?: boolean
+          position?: number
+          source?: string
+          subtask_id?: string
+          task_id?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subtasks_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "tasks"
+            referencedColumns: ["task_id"]
+          },
+          {
+            foreignKeyName: "subtasks_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["user_id"]
+          },
+        ]
+      }
       usage_tracking: {
         Row: {
           tasks_created: number | null
